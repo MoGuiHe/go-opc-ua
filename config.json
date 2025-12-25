@@ -1,0 +1,19 @@
+{
+  "OPCUA_ENDPOINT": "opc.tcp://0.0.0.0:4840/freeopcua/server/",
+  "OPCUA_SERVER_NAME": "Python OPC UA Factory Server",
+  "OPCUA_NAMESPACE_URI": "http://factory.opcua.server/factory",
+  "TCP_HOST": "0.0.0.0",
+  "TCP_PORT_RANGE": [50001, 50100],
+  "TCP_BUFFER_SIZE": 1024,
+  "TCP_TIMEOUT": 30,
+  "LOG_FILE": "server.log",
+  "LOG_LEVEL": "INFO",
+  "DB_FILE": "factory_data.db",
+  "ENABLE_DATA_PERSISTENCE": true,
+  "RECONNECT_TIMEOUT": 5,
+  "MAX_RECONNECT_ATTEMPTS": 3,
+  "TEMP_WARNING_HIGH": 80.0,
+  "TEMP_WARNING_LOW": 0.0,
+  "PRESSURE_WARNING_HIGH": 2000.0,
+  "PRESSURE_WARNING_LOW": 800.0
+}
