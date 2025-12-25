@@ -1,0 +1,28 @@
+{
+  "opcua": {
+    "endpoint": "opc.tcp://0.0.0.0:4840",
+    "listen_addr": "0.0.0.0:4840",
+    "listen_port": 4840
+  },
+  "data_handler": {
+    "listen_addr": "0.0.0.0:50001",
+    "max_packet_size": 1048576,
+    "max_connections": 100,
+    "read_timeout": 300
+  },
+  "logging": {
+    "level": "info",
+    "format": "json",
+    "output_file": "logs/opcua-server.log"
+  },
+  "database": {
+    "enable": false,
+    "type": "postgresql",
+    "connection_string": "postgresql://user:password@localhost:5432/opcua_db"
+  },
+  "blockchain": {
+    "enable": false,
+    "type": "ethereum",
+    "rpc_endpoint": "http://localhost:8545"
+  }
+}

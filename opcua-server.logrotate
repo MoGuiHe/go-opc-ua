@@ -1,0 +1,12 @@
+/root/logs/*.log {
+    daily
+    rotate 30
+    compress
+    delaycompress
+    notifempty
+    create 0644 root root
+    sharedscripts
+    postrotate
+        systemctl reload opcua-server > /dev/null 2>&1 || true
+    endscript
+}

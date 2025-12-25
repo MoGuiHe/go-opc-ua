@@ -1,0 +1,31 @@
+#!/bin/bash
+# systemd service file for OPC UA Server
+# Installation: sudo cp opcua-server.service /etc/systemd/system/
+# Enable: sudo systemctl enable opcua-server
+# Start: sudo systemctl start opcua-server
+
+[Unit]
+Description=OPC UA Server for Yuku Factory System
+After=network.target
+
+[Service]
+Type=simple
+User=opcua
+WorkingDirectory=/opt/opcua-server
+ExecStart=/opt/opcua-server/bin/opcua-server
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Environment variables
+Environment="OPCUA_ENDPOINT=opc.tcp://0.0.0.0:4840"
+Environment="DATA_PORT=0.0.0.0:50001"
+Environment="LOG_LEVEL=info"
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=65536
+
+[Install]
+WantedBy=multi-user.target

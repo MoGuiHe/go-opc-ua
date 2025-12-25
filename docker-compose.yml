@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  opcua-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: opcua-server
+    ports:
+      - "4840:4840"      # OPC UA端口
+      - "50001:50001"    # 数据接收端口
+    environment:
+      - OPCUA_ENDPOINT=opc.tcp://0.0.0.0:4840
+      - DATA_PORT=0.0.0.0:50001
+      - LOG_LEVEL=info
+    volumes:
+      - ./logs:/root/logs
+      - ./config:/root/config
+    restart: unless-stopped
+    networks:
+      - yuku-network
+
+networks:
+  yuku-network:
+    driver: bridge
